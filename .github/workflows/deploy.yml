@@ -5,15 +5,21 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
+    if: github.repository == 'cex-trader/mszone' && github.actor == 'cex-trader' && github.triggering_actor == 'cex-trader' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       deployments: write
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Deploy to Cloudflare Pages
         run: npx wrangler pages deploy . --project-name ${{ secrets.CF_PAGES_PROJECT }}
